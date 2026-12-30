@@ -47,13 +47,13 @@ Dialect class >> contentsOfFileNamed: aString [
 { #category : #strings }
 Dialect class >> convert: aString toByteArrayWithEncoding: encodingName [
 
-	^ aString convertToEncoding: encodingName
+	^ aString encodeWith: encodingName
 ]
 
 { #category : #strings }
 Dialect class >> convert: aByteArray toStringWithEncoding: encodingName [
 
-	^ aByteArray asString convertToEncoding: encodingName
+	^ aByteArray asString encodeWith: encodingName
 ]
 
 { #category : #dates }
