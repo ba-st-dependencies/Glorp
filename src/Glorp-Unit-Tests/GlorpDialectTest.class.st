@@ -34,6 +34,17 @@ GlorpDialectTest >> testClassImportLookup [
 ]
 
 { #category : #tests }
+GlorpDialectTest >> testConvertBetweenStringsAndByteArrays [
+
+	| string bytes |
+	string := String with: $a with: (Character value: 16rE9) with: (Character value: 16r2022).
+	bytes := #[ 97 195 169 226 128 162 ].
+
+	self assert: (Dialect convert: string toByteArrayWithEncoding: #utf8) equals: bytes.
+	self assert: (Dialect convert: bytes toStringWithEncoding: #utf8) equals: string
+]
+
+{ #category : #tests }
 GlorpDialectTest >> testTimeSetMillisecond [
 
 	| time oldMs oldSec oldMin newMs |

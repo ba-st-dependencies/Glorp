@@ -42,6 +42,19 @@ GlorpDatabasePlatformTest >> string20 [
 ]
 
 { #category : #tests }
+GlorpDatabasePlatformTest >> testByteArrayToString [
+
+	| platform |
+	platform := MySQLPlatform new.
+	platform characterEncoding: #utf8.
+
+	self assert: (platform byteArrayToString: nil for: platform blob) isNil.
+	self
+		assert: (platform byteArrayToString: #[ 195 169 ] for: platform blob)
+		equals: (String with: (Character value: 16rE9))
+]
+
+{ #category : #tests }
 GlorpDatabasePlatformTest >> testNumericCoercion [
 
 	| type platform num |
