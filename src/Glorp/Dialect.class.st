@@ -53,7 +53,7 @@ Dialect class >> convert: aString toByteArrayWithEncoding: encodingName [
 { #category : #strings }
 Dialect class >> convert: aByteArray toStringWithEncoding: encodingName [
 
-	^ aByteArray asString encodeWith: encodingName
+	^ aByteArray decodeWith: encodingName
 ]
 
 { #category : #dates }
